@@ -1,4 +1,4 @@
-# Nadetora's tosu overlays
+# tosu overlays
 A recreation of Nadetora's StreamCompanion game overlay based on s2kkky's overlays
 
 both overlay in action:
