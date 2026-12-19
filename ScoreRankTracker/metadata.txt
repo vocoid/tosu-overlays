@@ -1,0 +1,7 @@
+Usecase: obs-overlay, ingame
+Name: Score Rank Tracker
+Version: 1.0.0
+Author: vocoid
+CompatibleWith: tosu
+Resolution: 300x250
+Notes: Tracks osu! score ranks in this current session

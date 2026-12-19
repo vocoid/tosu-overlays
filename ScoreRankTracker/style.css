@@ -1,0 +1,336 @@
+:root {
+	--panel: rgba(15, 15, 15, 0.65);
+	--panel-border: rgba(255, 255, 255, 0.09);
+	--ink: #f6f8ff;
+	--muted: rgba(239, 243, 255, 0.56);
+	--font: "Segoe UI Variable Text", "Segoe UI", Inter, system-ui, -apple-system,
+		BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+	background: transparent;
+}
+
+body {
+	display: inline-block;
+	min-width: 0;
+	vertical-align: top;
+	color: var(--ink);
+	font-family: var(--font);
+	font-variant-numeric: tabular-nums;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+	text-rendering: optimizeLegibility;
+}
+
+[hidden] {
+	display: none !important;
+}
+
+.overlay {
+	position: relative;
+	box-sizing: border-box;
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	width: max-content;
+	max-width: calc(100vw - 8px);
+	padding: 2px;
+	isolation: isolate;
+}
+
+.overlay[data-layout="bar"] {
+	flex-flow: row wrap;
+	align-items: center;
+	justify-content: flex-start;
+}
+
+.overlay[data-layout="grid"] {
+	flex-flow: column nowrap;
+	align-items: stretch;
+	gap: 0;
+	width: min(205px, calc(100vw - 8px));
+	max-width: calc(100vw - 8px);
+	padding: 8px 10px;
+	border: 1px solid var(--panel-border);
+	border-radius: 14px;
+	background: var(--panel);
+	box-shadow: 0 12px 32px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+	-webkit-backdrop-filter: blur(12px) saturate(1.15);
+	backdrop-filter: blur(12px) saturate(1.15);
+}
+
+.ranks {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	min-width: 0;
+	max-width: 100%;
+}
+
+.mode-group {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	min-width: 0;
+}
+
+.mode-label {
+	padding-left: 9px;
+	color: var(--muted);
+	font-size: 9px;
+	font-weight: 700;
+	letter-spacing: 0.14em;
+	line-height: 1.25;
+	text-transform: uppercase;
+}
+
+.rank-strip {
+	display: flex;
+	flex-flow: row wrap;
+	align-items: center;
+	gap: 1px;
+	box-sizing: border-box;
+	max-width: 100%;
+	padding: 3px;
+	border: 1px solid var(--panel-border);
+	border-radius: 13px;
+	background: var(--panel);
+	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.045);
+	-webkit-backdrop-filter: blur(10px) saturate(1.15);
+	backdrop-filter: blur(10px) saturate(1.15);
+}
+
+.rank-card {
+	--accent: #e8eef9;
+	--accent-rgb: 232, 238, 249;
+	display: flex;
+	align-items: baseline;
+	gap: 4px;
+	box-sizing: border-box;
+	min-width: 42px;
+	padding: 3px 6px;
+	border: 1px solid transparent;
+	border-radius: 10px;
+	background: rgba(255, 255, 255, 0.025);
+	line-height: 1;
+	white-space: nowrap;
+	will-change: transform;
+}
+
+.rank-label {
+	color: var(--accent);
+	font-size: 11px;
+	font-weight: 800;
+	letter-spacing: 0.035em;
+	text-transform: uppercase;
+	text-shadow: 0 0 10px rgba(var(--accent-rgb), 0.34);
+}
+
+.rank-count {
+	color: var(--ink);
+	font-size: 17px;
+	font-weight: 700;
+	letter-spacing: -0.02em;
+	text-align: right;
+}
+
+/* osu!-inspired rank tones used for the grade border, label and glow. */
+.rank-tone-SS { --accent: #f4f1df; --accent-rgb: 244, 241, 223; } /* silver + gold SS */
+.rank-tone-S  { --accent: #ffd15c; --accent-rgb: 255, 209, 92; }  /* gold S */
+.rank-tone-A  { --accent: #7ef08a; --accent-rgb: 126, 240, 138; }
+.rank-tone-B  { --accent: #64b9ff; --accent-rgb: 100, 185, 255; }
+.rank-tone-C  { --accent: #d58bff; --accent-rgb: 213, 139, 255; }
+.rank-tone-D  { --accent: #ff6b6b; --accent-rgb: 255, 107, 107; }
+
+.overlay[data-layout="grid"] .ranks {
+	width: 100%;
+	gap: 4px;
+}
+
+.overlay[data-layout="grid"] .mode-group {
+	width: 100%;
+	gap: 2px;
+}
+
+.overlay[data-layout="grid"] .mode-label {
+	padding-left: 2px;
+}
+
+.overlay[data-layout="grid"] .rank-strip {
+	display: flex;
+	flex-direction: column;
+	align-items: stretch;
+	gap: 2px;
+	width: 100%;
+	padding: 0;
+	border: 0;
+	border-radius: 0;
+	background: transparent;
+	box-shadow: none;
+	-webkit-backdrop-filter: none;
+	backdrop-filter: none;
+}
+
+.overlay[data-layout="grid"] .rank-card {
+	flex-direction: row;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	min-width: 0;
+	width: 100%;
+	padding: 4px 8px;
+	border: 0;
+	border-left: 3px solid var(--accent);
+	border-radius: 8px;
+	background: rgba(var(--accent-rgb), 0.055);
+	box-shadow: none;
+}
+
+.overlay[data-layout="grid"] .rank-label {
+	font-size: 14px;
+	font-weight: 800;
+	letter-spacing: 0.06em;
+	text-shadow: 0 0 12px rgba(var(--accent-rgb), 0.36);
+}
+
+.overlay[data-layout="grid"] .rank-count {
+	font-size: 19px;
+	line-height: 1;
+	text-align: right;
+}
+
+.overlay.hide-labels .rank-label,
+.overlay.hide-labels .extra-label {
+	display: none;
+}
+
+/* Passes / Plays: plain text, no card, border or background. */
+.extras {
+	box-sizing: border-box;
+	display: flex;
+	flex-flow: row wrap;
+	align-items: baseline;
+	gap: 2px 12px;
+}
+
+.extra {
+	display: inline-flex;
+	align-items: baseline;
+	gap: 5px;
+	line-height: 1;
+	white-space: nowrap;
+}
+
+.extra-label {
+	color: var(--ink);
+	font-size: 13px;
+	font-weight: 700;
+	opacity: 0.92;
+}
+
+.extra-value {
+	color: var(--ink);
+	font-size: 15px;
+	font-weight: 700;
+	letter-spacing: -0.01em;
+}
+
+.overlay[data-layout="grid"] .extras {
+	justify-content: space-between;
+	gap: 2px 16px;
+	width: 100%;
+	margin-top: 6px;
+	padding: 2px 8px 2px 11px;
+}
+
+.overlay[data-layout="grid"] .extra {
+	flex: 1 1 0;
+	justify-content: space-between;
+	min-width: 0;
+}
+
+@keyframes count-bump {
+	0% {
+		transform: scale(1);
+		border-color: transparent;
+		background-color: rgba(var(--accent-rgb), 0);
+		box-shadow: 0 0 0 0 rgba(var(--accent-rgb), 0);
+	}
+	30% {
+		transform: scale(1.1);
+		border-color: rgba(var(--accent-rgb), 0.62);
+		background-color: rgba(var(--accent-rgb), 0.13);
+		box-shadow: 0 0 0 1px rgba(var(--accent-rgb), 0.22), 0 0 20px rgba(var(--accent-rgb), 0.4);
+	}
+	100% {
+		transform: scale(1);
+		border-color: transparent;
+		background-color: rgba(var(--accent-rgb), 0);
+		box-shadow: 0 0 0 0 rgba(var(--accent-rgb), 0);
+	}
+}
+
+@keyframes count-bump-grid {
+	0% {
+		transform: scale(1);
+		background-color: rgba(var(--accent-rgb), 0.055);
+		box-shadow: none;
+	}
+	30% {
+		transform: scale(1.035);
+		background-color: rgba(var(--accent-rgb), 0.2);
+		box-shadow: 0 0 22px rgba(var(--accent-rgb), 0.36), inset 0 0 0 1px rgba(var(--accent-rgb), 0.5);
+	}
+	100% {
+		transform: scale(1);
+		background-color: rgba(var(--accent-rgb), 0.055);
+		box-shadow: none;
+	}
+}
+
+/* Hidden-until-earned ranks (SS, C, D) slide/fade in when they first appear. */
+@keyframes card-enter {
+	0% {
+		opacity: 0;
+		transform: translateY(-3px) scale(0.96);
+		box-shadow: 0 0 0 0 rgba(var(--accent-rgb), 0);
+	}
+	55% {
+		opacity: 1;
+		transform: translateY(0) scale(1.02);
+		box-shadow: 0 0 16px rgba(var(--accent-rgb), 0.3);
+	}
+	100% {
+		opacity: 1;
+		transform: scale(1);
+		box-shadow: 0 0 0 0 rgba(var(--accent-rgb), 0);
+	}
+}
+
+.rank-card.enter {
+	animation: card-enter 420ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.rank-card.bump {
+	animation: count-bump 620ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.overlay[data-layout="grid"] .rank-card.bump {
+	animation-name: count-bump-grid;
+}
+
+.overlay.no-animations .rank-card.bump,
+.overlay.no-animations .rank-card.enter {
+	animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.rank-card.bump,
+	.rank-card.enter {
+		animation: none;
+	}
+}

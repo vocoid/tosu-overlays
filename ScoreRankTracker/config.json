@@ -1,0 +1,11 @@
+{
+	"layout": "grid",
+	"storageMode": "persistent",
+	"showLabels": true,
+	"hideEmptyRanks": true,
+	"modeFilter": "all",
+	"modeBreakdown": false,
+	"animations": true,
+	"showPasses": true,
+	"showPlays": true
+}
